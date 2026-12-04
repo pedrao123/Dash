@@ -61,7 +61,7 @@ static inline uint32_t cfg_ect_convert(int16_t raw) {
 
 // * LED Strip (WS2812)
 
-#define CFG_LED_TOTAL_COUNT      5u
+#define CFG_LED_TOTAL_COUNT      7u
 #define CFG_HEARTBEAT_LED_IDX    0u
 
 /* Heartbeat status colors {R, G, B} */
@@ -78,7 +78,7 @@ static inline uint32_t cfg_ect_convert(int16_t raw) {
 #define CFG_SHIFT_MODE           SHIFT_MODE_GEAR
 
 #define CFG_SHIFT_LED_START      1u   /* first WS2812 index used for shifting */
-#define CFG_SHIFT_LED_COUNT      4u   /* number of shifting LEDs              */
+#define CFG_SHIFT_LED_COUNT      6u   /* number of shifting LEDs              */
 
 /* Fixed-mode thresholds — same for every gear */
 #define CFG_SHIFT_RPM_START      11000u
@@ -89,11 +89,14 @@ static inline uint32_t cfg_ect_convert(int16_t raw) {
 #define CFG_SHIFT_RPM_START_BY_GEAR  { 0u, 11000u, 11000u, 11000u, 11000u, 11000u, 11000u }
 #define CFG_SHIFT_RPM_SHIFT_BY_GEAR  { 0u, 13000u, 13000u, 13000u, 13000u, 13000u, 13000u }
 
-/* Per-LED colors {R, G, B} — index 0 = lowest RPM, index 3 = highest */
+/* Per-LED colors {R, G, B} — one per shifting LED (CFG_SHIFT_LED_COUNT),
+ * index 0 = lowest RPM, index 5 = highest */
 #define CFG_SHIFT_COLORS { \
+    { 0x00u, 0x40u, 0x00u }, \
     { 0x00u, 0x40u, 0x00u }, \
     { 0x28u, 0x14u, 0x00u }, \
     { 0x28u, 0x14u, 0x00u }, \
+    { 0x30u, 0x00u, 0x00u }, \
     { 0x30u, 0x00u, 0x00u } \
 }
 
@@ -102,7 +105,7 @@ static inline uint32_t cfg_ect_convert(int16_t raw) {
 #define CFG_SHIFT_FLASH_G        0x40u
 #define CFG_SHIFT_FLASH_B        0x00u
 
-/* Flash half-period in heartbeat ticks (50 ms each → 8 ticks = 400 ms ≈ 1.3 Hz) */
+/* Flash half-period in heartbeat ticks (20 ms each → 8 ticks = 160 ms ≈ 3 Hz) */
 #define CFG_SHIFT_FLASH_TICKS    8u
 
 #endif /* CONFIG_H */

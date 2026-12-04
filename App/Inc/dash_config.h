@@ -8,7 +8,7 @@
 #include "victor_vision.h"
 
 #define DASH_FW_VERSION      "0.3.0"   /* bump on every release */
-#define DASH_CONFIG_VERSION  1u        /* layout of dash_config_t; bump when fields change */
+#define DASH_CONFIG_VERSION  2u        /* layout of dash_config_t; bump when fields change */
 
 /* Runtime configuration — everything that can change without a reboot.
  * Defaults come from config.h. Values are published as a whole: readers

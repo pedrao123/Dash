@@ -43,6 +43,8 @@ static dash_config_src_t s_source;
 static dash_config_t     s_scratch;   /* static: flash load/save copy, off the stack */
 
 _Static_assert(sizeof(dash_config_t) <= CONFIG_STORE_MAX_LEN, "dash_config_t too big for config_store");
+_Static_assert(sizeof((rgb_t[])CFG_SHIFT_COLORS) / sizeof(rgb_t) == CFG_SHIFT_LED_COUNT,
+               "CFG_SHIFT_COLORS precisa de uma cor por LED (CFG_SHIFT_LED_COUNT)");
 
 /* Newest flash record if it matches this firmware, otherwise defaults.
  * The size check also catches a layout change without a version bump. */
